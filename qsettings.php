@@ -60,7 +60,7 @@ $questionnaire->add_page(new \mod_questionnaire\output\qsettingspage());
 
 $SESSION->questionnaire->current_tab = 'settings';
 
-if (!$questionnaire->capabilities->manage) {
+if (!$questionnaire->can_edit_survey_settings()) {
     throw new \moodle_exception('nopermissions', 'mod_questionnaire');
 }
 
@@ -89,7 +89,7 @@ if ($settings = $settingsform->get_data()) {
     $sdata = new stdClass();
     $sdata->id = $settings->sid;
     $sdata->name = $settings->name;
-    $sdata->realm = $settings->realm;
+    $sdata->realm = $questionnaire->allowed_realm($settings->realm);
     $sdata->title = $settings->title;
     $sdata->subtitle = $settings->subtitle;
 
